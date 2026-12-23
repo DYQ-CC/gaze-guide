@@ -86,6 +86,10 @@ class MainActivity : AppCompatActivity() {
             if (swayRunning && System.currentTimeMillis() - swayStartMs >= SWAY_MS) {
                 btnSway.performClick()
             }
+            try {
+                renderFrame()
+            } catch (_: Exception) {
+            }
             handler.postDelayed(this, HUD_INTERVAL_MS)
         }
     }
