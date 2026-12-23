@@ -249,30 +249,42 @@ base.apk.1（56.8 MB）
 | MediaPipe Tasks Vision | 0.10.x（`com.google.mediapipe:tasks-vision`） |
 | TensorFlow Lite | 由 MediaPipe Tasks 传递引入 |
 
-### 4.5 原始 APK 已随仓库分发
+### 4.5 原始 APK 下载（Release）
 
-原始的安装包（原名 `base.apk.1`，微信接收时被加了 `.1` 后缀）**已放在仓库里**：
+原始的安装包（原名 `base.apk.1`，微信接收时被加了 `.1` 后缀）作为
+**GitHub Release 附件**分发 —— 因为它是 54 MB 的二进制，不适合直接进 git：
+
+> **下载地址**
+> https://github.com/DYQ-CC/gaze-guide/releases/download/v1.0-original-apk/base.apk
+>
+> Release 页面：https://github.com/DYQ-CC/gaze-guide/releases
+
+| 项 | 值 |
+|---|---|
+| 文件名 | `base.apk`（原名 `base.apk.1`，改回 `.apk` 可直接安装） |
+| 大小 | 56,797,344 字节（约 54.2 MB） |
+| SHA-256 | `ba3ec34d8b08e33811069f4d8f116710e98b4e59ff8dc338da6421b250e37c3a` |
+| MD5 | `16602df1cfd0ec5d3f26a52ab7ff8e06` |
+
+本地仓库里的 `original/` 只放说明和校验，不放二进制：
 
 ```
 original/
-├── base.apk          # 56,797,344 字节，原始字节未做任何修改
-├── base.apk.sha256   # SHA-256 校验
-└── README.md         # 这个 APK 的说明 + 自己复核逆向的步骤
+├── README.md         # APK 说明 + 自己复核逆向的步骤
+└── base.apk.sha256   # SHA-256 校验（下载后核对用）
 ```
-
-**为什么放进来**：让「逆向还原」这件事**可被复核** —— 任何人都可以拿原始
-二进制和还原出来的源码对照，确认我们没有凭空编造算法。
 
 校验方式：
 
 ```bash
 cd original
-sha256sum -c base.apk.sha256   # 期望：base.apk: OK
+sha256sum -c base.apk.sha256   # 把下载的 base.apk 放到这里再校验，期望：base.apk: OK
 ```
 
-> 注意：`original/base.apk` 的体积较大（约 54 MB），克隆仓库时会一并下载。
-> 如果你只是想读源码，可以只浅克隆：`git clone --depth 1 ...`。
->
+**为什么单独发布**：让「逆向还原」这件事**可被复核** —— 任何人都可以拿原始
+二进制和还原出来的源码对照，确认我们没有凭空编造算法。
+同时不让 54 MB 的二进制拖慢每一次 `git clone`。
+
 > 版权归原作者所有。若原作者认为不妥，可随时要求移除。
 
 > **为什么要做这些还原**：这个应用已经没有人在维护了，但它解决的问题真实存在。
@@ -293,7 +305,7 @@ sha256sum -c base.apk.sha256   # 期望：base.apk: OK
 | `BUILD.md` | 构建与运行步骤、必需依赖、模型文件放置位置、常见问题 |
 | `REVERSE_NOTES.md` | 逆向发现：原版行为对照、已知差异、未还原部分与原因 |
 | `LICENSE` | MIT 许可证 |
-| `original/` | 原始 APK（`base.apk`）+ 校验 + 说明 —— 见 §4.5 |
+| `original/` | 原始 APK 的说明 + SHA-256 校验（APK 本体在 Release，见 §4.5） |
 
 ### 5.2 应用源码（`app/src/main/java/com/lixhere/gaze/`）
 
@@ -404,9 +416,8 @@ gaze-guide/
 │   └── images/
 │       └── story.svg                # README 配图（项目初衷）
 ├── original/
-│   ├── base.apk                     # 原始安装包（54 MB，逆向来源）
-│   ├── base.apk.sha256              # SHA-256 校验
-│   └── README.md                    # APK 说明 + 复核逆向的步骤
+│   ├── README.md                    # APK 说明 + 复核逆向的步骤
+│   └── base.apk.sha256              # SHA-256 校验（APK 本体在 Release）
 ├── tools/
 │   └── dex_dump.py                  # dex 提取脚本（逆向工具）
 ├── REVERSE_NOTES.md                 # 逆向发现 + 已知差异
@@ -432,11 +443,13 @@ gaze-guide/
 git clone https://github.com/DYQ-CC/gaze-guide.git
 cd gaze-guide
 
-# 2. 放入模型文件（3.7 MB；可直接从仓库里的原 APK 解出，无需联网）
+# 2. 放入模型文件（3.7 MB）
 mkdir -p app/src/main/assets
-unzip -j original/base.apk assets/face_landmarker.task -d app/src/main/assets/
+# 方式 A：从 Release 下载原始 APK 再解出（见 §4.5）
+curl -L -o base.apk https://github.com/DYQ-CC/gaze-guide/releases/download/v1.0-original-apk/base.apk
+unzip -j base.apk assets/face_landmarker.task -d app/src/main/assets/
 
-# 也可以从 MediaPipe 官方下载：
+# 方式 B：从 MediaPipe 官方下载
 # curl -L -o app/src/main/assets/face_landmarker.task \
 #   https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
 

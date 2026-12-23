@@ -1,25 +1,35 @@
 # 原始 APK（逆向来源）
 
-这个目录存放**被逆向的原始安装包**，供任何人复核、复现本仓库的还原过程。
+这里存放**被逆向的原始安装包**的说明与校验，供任何人复核、复现本仓库的还原过程。
+
+## 下载
+
+APK 本体（54 MB）作为 **GitHub Release 附件**分发，不在 git 仓库里
+（避免每次 `git clone` 都拖 54 MB）：
+
+> **https://github.com/DYQ-CC/gaze-guide/releases/download/v1.0-original-apk/base.apk**
+>
+> Release 页：https://github.com/DYQ-CC/gaze-guide/releases
 
 ## 文件
 
 | 文件 | 说明 |
 |---|---|
-| `base.apk` | 原始安装包（56,797,344 字节 ≈ 54.2 MB） |
-| `base.apk.sha256` | SHA-256 校验值 |
+| `base.apk.sha256` | SHA-256 校验值（下载后用） |
+| `README.md` | 本说明 |
 
-> 原名 `base.apk.1` —— 通过微信接收时被系统加了 `.1` 后缀，改回 `base.apk` 即可安装。
-> 这里保留原始字节未做任何修改。
-
-## 校验
+下载的 `base.apk` 放到这个目录后校验：
 
 ```bash
+cd original
 sha256sum -c base.apk.sha256
 # 期望输出：base.apk: OK
 # SHA-256: ba3ec34d8b08e33811069f4d8f116710e98b4e59ff8dc338da6421b250e37c3a
 # MD5    : 16602df1cfd0ec5d3f26a52ab7ff8e06
 ```
+
+> 原名 `base.apk.1` —— 通过微信接收时被系统加了 `.1` 后缀，改回 `base.apk` 即可安装。
+> 下载到的原始字节未做任何修改。
 
 ## 基本信息
 
